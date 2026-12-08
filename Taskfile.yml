@@ -1,0 +1,6 @@
+version: '3'
+
+tasks:
+  ready:
+    cmds:
+      - golangci-lint config verify --config base.yml

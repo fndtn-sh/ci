@@ -1,0 +1,154 @@
+version: "2"
+linters:
+  default: all
+  disable:
+    - exhaustruct
+    - exhaustruct_v5
+    - gomodguard
+    - wsl
+  settings:
+    depguard:
+      rules:
+        modules:
+          list-mode: strict
+          files:
+            - $all
+          allow:
+            - $gostd
+            - github.com/google/go-cmp
+    dupl:
+      threshold: 100
+    embeddedstructfieldcheck:
+      forbid-mutex: true
+    errcheck:
+      check-type-assertions: true
+    errchkjson:
+      report-no-exported: true
+    exhaustive:
+      check:
+        - switch
+        - mapliteral
+    fatcontext:
+      check-struct-pointers: true
+    funlen:
+      lines: -1
+    gochecksumtype:
+      default-signifies-exhaustive: false
+      include-shared-interfaces: true
+    gocritic:
+      enable-all: true
+    gocognit:
+      min-complexity: 10
+    gocyclo:
+      min-complexity: 10
+    godoclint:
+      default: all
+      disable:
+        - require-doc
+    godot:
+      scope: all
+    gomoddirectives:
+      exclude-forbidden: true
+      go-debug-forbidden: true
+      check-module-path: true
+      replace-local: true
+    govet:
+      enable-all: true
+      disable:
+        - fieldalignment
+    iface:
+      enable:
+        - identical
+        - unused
+        - opaque
+        - unexported
+    ineffassign:
+      check-escaping-errors: true
+    iotamixing:
+      report-individual: true
+    lll:
+      line-length: 100
+    nestif:
+      min-complexity: 3
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+    nonamedreturns:
+      report-error-in-defer: true
+    paralleltest:
+      check-cleanup: true
+    predeclared:
+      qualified-name: true
+    reassign:
+      patterns:
+        - ".*"
+    recvcheck:
+      disable-builtin: true
+    revive:
+      enable-all-rules: true
+      rules:
+        - name: add-constant
+          disabled: true
+        - name: cognitive-complexity
+          disabled: true
+        - name: comments-density
+          disabled: true
+        - name: function-length
+          disabled: true
+        - name: line-length-limit
+          disabled: true
+    staticcheck:
+      checks:
+        - all
+    unconvert:
+      fast-math: true
+    unparam:
+      check-exported: true
+    usestdlibvars:
+      time-date-month: true
+      time-month: true
+      time-layout: true
+      crypto-hash: true
+      default-rpc-path: true
+      sql-isolation-level: true
+      tls-signature-scheme: true
+    usetesting:
+      os-temp-dir: true
+      context-background: true
+      context-todo: true
+    varnamelen:
+      check-return: true
+      check-type-param: true
+      ignore-type-assert-ok: true
+      ignore-map-index-ok: true
+      ignore-chan-recv-ok: true
+      ignore-decls:
+        - w http.ResponseWriter
+        - r *http.Request
+        - wg sync.WaitGroup
+  exclusions:
+    warn-unused: true
+    rules:
+      - path: ^internal/
+        linters:
+          - revive
+        text: "^exported: "
+formatters:
+  enable:
+    - gci
+    - gofumpt
+    - golines
+  settings:
+    gci:
+      sections:
+        - standard
+        - default
+        - localmodule
+    gofumpt:
+      extra:
+        group-params: true
+        clothe-returns: true
+        balance-calls: true
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
