@@ -37,6 +37,8 @@ linters:
       include-shared-interfaces: true
     gocritic:
       enable-all: true
+      disabled-checks:
+        - unnamedResult
     gocognit:
       min-complexity: 10
     gocyclo:
@@ -44,6 +46,7 @@ linters:
     godoclint:
       default: all
       disable:
+        - max-len
         - require-doc
     godot:
       scope: all
@@ -51,7 +54,6 @@ linters:
       exclude-forbidden: true
       go-debug-forbidden: true
       check-module-path: true
-      replace-local: true
     govet:
       enable-all: true
       disable:
@@ -66,6 +68,13 @@ linters:
       check-escaping-errors: true
     iotamixing:
       report-individual: true
+    ireturn:
+      allow:
+        - anon
+        - empty
+        - error
+        - generic
+        - stdlib
     lll:
       line-length: 100
     nestif:
@@ -93,10 +102,16 @@ linters:
           disabled: true
         - name: comments-density
           disabled: true
+        - name: enforce-switch-style
+          arguments:
+            - allow-no-default
         - name: function-length
           disabled: true
         - name: line-length-limit
           disabled: true
+        - name: unhandled-error
+          arguments:
+            - ^\*?(strings\.Builder|bytes\.Buffer)\.Write(Byte|Rune|String)?$
     staticcheck:
       checks:
         - all
@@ -129,6 +144,12 @@ linters:
   exclusions:
     warn-unused: true
     rules:
+      - source: '^\s*//'
+        linters:
+          - lll
+      - source: '"(?:[^"\\]|\\.){40,}"|`[^`]{40,}`'
+        linters:
+          - lll
       - path: ^internal/
         linters:
           - revive
