@@ -105,6 +105,10 @@ linters:
         - name: enforce-switch-style
           arguments:
             - allow-no-default
+        - name: exported
+          arguments:
+            - check-private-receivers
+            - check-public-interface
         - name: function-length
           disabled: true
         - name: line-length-limit
@@ -141,7 +145,10 @@ linters:
         - w http.ResponseWriter
         - r *http.Request
         - wg sync.WaitGroup
+    wrapcheck:
+      report-internal-errors: true
   exclusions:
+    generated: strict
     warn-unused: true
     rules:
       - source: '^\s*//'
